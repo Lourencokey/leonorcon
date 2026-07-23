@@ -4,6 +4,7 @@ Release:        1%{?dist}
 Summary:        Nintendo Switch Joy-Con Pairing Tool
 License:        MIT
 Source0:        {{{ git_dir_pack }}}
+%global debug_package %{nil}
 
 BuildRequires:  gcc-c++
 BuildRequires:  gtkmm4.0-devel
