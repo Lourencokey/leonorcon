@@ -3,14 +3,12 @@ Version:        1.0.0
 Release:        1%{?dist}
 Summary:        Nintendo Switch Joy-Con Pairing Tool
 License:        MIT
-Source0:        %{name}-%{version}.tar.gz
+Source0:        {{{ git_dir_pack }}}
 
-# Dependencies needed by Copr to compile your code
 BuildRequires:  gcc-c++
 BuildRequires:  gtkmm4.0-devel
 BuildRequires:  libadwaita-devel
 
-# Dependencies needed by the user's system to run your app
 Requires:       gtkmm4.0
 Requires:       libadwaita
 Requires:       expect
@@ -20,15 +18,12 @@ Requires:       bluez
 Quick Joy-Con Re-pairing Tool for Linux.
 
 %prep
-# Copr handles the source tarball extraction
-%autosetup -n %{name}-%{version} -c
+{{{ git_dir_setup_macro }}}
 
 %build
-# Compile the application!
 g++ leonorcon-gui.cpp -o leonorcon-gui `pkg-config --cflags --libs gtkmm-4.0 libadwaita-1`
 
 %install
-# Recreate the exact buildroot structure we used earlier
 mkdir -p %{buildroot}/opt/leonorcon
 mkdir -p %{buildroot}/usr/bin
 mkdir -p %{buildroot}/usr/share/applications
@@ -48,10 +43,11 @@ cp leonorcon.desktop %{buildroot}/usr/share/applications/moe.lourencokey.leonorc
 cp leonorcon.png %{buildroot}/usr/share/icons/hicolor/scalable/apps/moe.lourencokey.leonorcon.png
 
 %files
-/opt/leonorcon/leonorcon-gui
-/opt/leonorcon/leonorcon.sh
-/opt/leonorcon/leonorcon.png
-/opt/leonorcon/Adwaita_input-gaming-symbolic.svg
+/opt/leonorcon/
 /usr/bin/leonorcon
 /usr/share/applications/moe.lourencokey.leonorcon.desktop
 /usr/share/icons/hicolor/scalable/apps/moe.lourencokey.leonorcon.png
+
+%changelog
+* Thu Jul 23 2026 Lourencokey <lourencocruzm@gmail.com> - 1.0.0-1
+- Initial release
