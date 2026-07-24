@@ -1,5 +1,5 @@
 Name:           leonorcon
-Version:        1.0.0
+Version:        1.1.0
 Release:        1%{?dist}
 Summary:        Nintendo Switch Joy-Con Pairing Tool
 License:        MIT
@@ -50,5 +50,9 @@ cp leonorcon.png %{buildroot}/usr/share/icons/hicolor/scalable/apps/moe.lourenco
 /usr/share/icons/hicolor/scalable/apps/moe.lourencokey.leonorcon.png
 
 %changelog
+* Fri Jul 24 2026 Lourencokey <lourencocruzm@gmail.com> - 1.1.0-1
+- Added dynamic multi-device support (Pro Controller, generic Nintendo devices, some "knock off" Joy-Cons)
+- Improved general UI and logs
+
 * Thu Jul 23 2026 Lourencokey <lourencocruzm@gmail.com> - 1.0.0-1
 - Initial release
